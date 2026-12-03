@@ -817,6 +817,7 @@ $(document).on("click", ".page-button", function () {
         block: "start"
     });
 });
+// Explore All Filtering
 $(document).ready(function () {
 
     $('.explore-link').on('click', function (e) {
@@ -834,5 +835,21 @@ $(document).ready(function () {
                 block: 'start'
             });
     });
+});
+// Search Error Message Handling
+$('#search-button').on('click', function () {
 
+    const searchTerm = $('#search-input').val().trim();
+    const contentType = $('#content-type').val();
+
+    if (searchTerm === '' && contentType === 'all') {
+        $('#search-error').text(
+            'Enter a search term or select Movies/TV Shows.'
+        );
+        return;
+    }
+
+    $('#search-error').text('');
+
+    performSearch();
 });
