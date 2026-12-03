@@ -13,11 +13,10 @@ function initializeApp() {
     setupSearch();
     setupFilters();
     setupContentClicks();
+    setupExploreLinks();
     renderPopularMovies();
     renderPopularTVShows();
     setupWatchlist();
-    renderWatchlist();
-    setupContentClicks();
     renderWatchlist();
     loadGenres();
 }
