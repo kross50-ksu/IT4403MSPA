@@ -32,8 +32,21 @@ function setupSearch() {
     $("#search-button").on("click", function () {
         currentPage = 1;
         currentSearch = $("#search-input").val().trim();
+        const contentType = $("#content-type").val();
+
+        if (currentSearch === "" && contentType === "all") {
+            $("#search-error").text(
+                "Enter a search term or select Movies/TV Shows."
+            );
+            return;
+        }
+
+        $("#search-error").text("");
+
+        currentPage = 1;
         performContentSearch();
     });
+
     $("#search-input").on("keydown", function (event) {
         if (event.key === "Enter") {
             event.preventDefault();
@@ -864,20 +877,20 @@ $(document).ready(function () {
 });
 // Explore All Filtering
 $(document).ready(function () {
-
     $('.explore-link').on('click', function (e) {
         e.preventDefault();
-
+    
         const contentType = $(this).data('type');
-
-        // Set dropdown filter
+    
         $('#content-type').val(contentType);
-
-        // Scroll to search section
+        $('#search-error').text('');
+    
         document.getElementById('discovery-controls')
             .scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
             });
+    
+        performContentSearch();
     });
 });
