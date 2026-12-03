@@ -774,6 +774,32 @@ function handleSearchError(error) {
     $("#pagination").empty();
 }
 
+/* Explore all + header search button */
+function setupExploreLinks() {
+    $(document).on("click", ".explore-link", function (event) {
+        event.preventDefault();
+        $("#content-type").val($(this).data("type"));
+        $("#genre-filter").val("");
+        $("#sort-filter").val("popularity");
+        $("#search-input").val("");
+        currentSearch = "";
+        currentPage = 1;
+        performContentSearch();   // uses discover endpoint + pagination
+        $("#search-results-section")[0].scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+    $(".icon-button[aria-label='Search']").on("click", function () {
+        $("#search-input")[0].scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+        $("#search-input").trigger("focus");
+    });
+}
+
 /* Pagination */
 function renderPagination() {
     const pagination = $("#pagination");
