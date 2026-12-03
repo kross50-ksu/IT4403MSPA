@@ -349,7 +349,7 @@ function displayContentDetails(details, type, container) {
                         ? "✓ Remove from Watchlist"
                         : "+ Add to Watchlist"}
                 </button>
-                <h3 class="details-subheading">Overview</h3>
+                <h2 class="details-subheading">Overview</h2>
                 <p class="details-overview">
                     ${overview}
                 </p>
