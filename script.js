@@ -1,4 +1,4 @@
-const API_KEY = "YOUR_API_KEY";
+const API_KEY = "5d3ab1b34392b5b405b189558693fe4e";
 
 const TRENDING_URL =
 `https://api.themoviedb.org/3/trending/movie/week?api_key=${API_KEY}`;
