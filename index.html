@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover movies and TV shows.">
+    <title>TMDB Content Explorer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/Layout.css">
+    <link rel="stylesheet" href="css/component.css">
+</head>
+<body>
+    <!-- Main Navigation -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="#home" class="logo">
+                <span class="logo-icon">C</span>ontent <span>Explorer</span>
+            </a>
+            <nav class="main-nav">
+                <a href="#home" class="nav-link active">Discover</a>
+                <a href="#movies" class="nav-link">Movies</a>
+                <a href="#tv" class="nav-link">TV Shows</a>
+                <a href="#watchlist" class="nav-link">My Watchlist<span id="watchlist-count" class="watchlist-count hidden">0</span></a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-button" aria-label="Search">
+                    &#128269;
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Application -->
+    <main class="container main-content">
+
+        <!-- Initial Load -->
+        <section class="welcome-section" id="home">
+            <p class="eyebrow">YOUR GUIDE FOR PERSONAL ENTERTAINMENT</p>
+            <h1>Discover your new<span> obsession</span> here.</h1>
+
+            <p class="welcome-description">
+                Explore movies and television shows.
+                Find your next favorite story.
+            </p>
+        </section>
+
+
+        <!-- Search and Filters -->
+        <section class="discovery-controls">
+
+            <div class="search-container">
+                <span class="search-icon">&#128269;</span>
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search movies and TV shows..."
+                    aria-label="Search movies and TV shows"
+                >
+
+                <button id="search-button" class="primary-button">
+                    Search
+                </button>
+            </div>
+
+            <div class="filter-container">
+
+                <div class="filter-group">
+                    <label for="content-type">Content</label>
+
+                    <select id="content-type">
+                        <option value="all">All Content</option>
+                        <option value="movie">Movies</option>
+                        <option value="tv">TV Shows</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="genre-filter">Genre</label>
+
+                    <select id="genre-filter">
+                        <option value="">All Genres</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-filter">Sort By</label>
+
+                    <select id="sort-filter">
+                        <option value="popularity">Popularity</option>
+                        <option value="rating">Rating</option>
+                        <option value="release">Release Date</option>
+                    </select>
+                </div>
+
+                <button id="clear-filters" class="secondary-button">
+                    Clear Filters
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search Results -->
+        <section class="content-section hidden" id="search-results-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER</p>
+                    <h2>Search Results</h2>
+                </div>
+
+                <span id="results-count" class="results-count"></span>
+            </div>
+
+            <div id="search-results" class="content-grid">
+                <!-- space for search results -->
+            </div>
+
+            <div id="pagination" class="pagination">
+                <!-- Pagination here -->
+            </div>
+
+        </section>
+
+
+        <!-- Popular Movies -->
+        <section class="content-section" id="movies">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TRENDING ON THE BIG SCREEN</p>
+                    <h2>Popular Movies</h2>
+                </div>
+
+                <a href="#movies" class="text-link">Explore all &rarr;</a>
+            </div>
+
+            <div id="popular-movies" class="content-grid">
+                <div class="loading-placeholder">Movies will appear here.</div>
+            </div>
+            <div id="movie-details" class="details-container hidden">
+                <!-- space for movie details -->
+            </div>
+
+        </section>
+
+
+        <!-- Popular TV Shows -->
+        <section class="content-section" id="tv">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WORTH BINGE-WATCHING</p>
+                    <h2>Popular TV Shows</h2>
+                </div>
+
+                <a href="#tv" class="text-link">Explore all &rarr;</a>
+            </div>
+
+            <div id="popular-tv" class="content-grid">
+                <div class="loading-placeholder">TV shows will appear here.</div>
+            </div>
+            <div id="tv-details" class="details-container hidden">
+                <!-- Space for TV details -->
+            </div>
+
+        </section>
+
+
+        <!-- Watchlist -->
+        <section class="content-section" id="watchlist">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SAVED FOR LATER</p>
+                    <h2>My Watchlist</h2>
+                </div>
+            </div>
+
+            <div id="watchlist-content" class="content-grid">
+                <div class="empty-state">
+                    Your watchlist is currently empty.
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Application Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>TMDB Content Explorer &copy; 2026</p>
+            <p>This application uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>
+    </footer>
+
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
