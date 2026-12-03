@@ -61,3 +61,12 @@ img {
     width: min(1400px, 92%);
     margin: 0 auto;
 }
+.error-message {
+    color: #dc3545;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.error-message.hidden {
+    display: none;
+}
