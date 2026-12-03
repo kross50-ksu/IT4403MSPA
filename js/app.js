@@ -851,5 +851,5 @@ $('#search-button').on('click', function () {
 
     $('#search-error').text('');
 
-    performSearch();
+    performContentSearch();
 });
