@@ -773,6 +773,32 @@ function handleSearchError(error) {
     $("#pagination").empty();
 }
 
+/* Explore all + header search button */
+function setupExploreLinks() {
+    $(document).on("click", ".explore-link", function (event) {
+        event.preventDefault();
+        $("#content-type").val($(this).data("type"));
+        $("#genre-filter").val("");
+        $("#sort-filter").val("popularity");
+        $("#search-input").val("");
+        currentSearch = "";
+        currentPage = 1;
+        performContentSearch();   // uses discover endpoint + pagination
+        $("#search-results-section")[0].scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+    $(".icon-button[aria-label='Search']").on("click", function () {
+        $("#search-input")[0].scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+        $("#search-input").trigger("focus");
+    });
+}
+
 /* Pagination */
 function renderPagination() {
     const pagination = $("#pagination");
@@ -817,6 +843,25 @@ $(document).on("click", ".page-button", function () {
         block: "start"
     });
 });
+$(document).ready(function () {
+
+    $('.explore-link').on('click', function (e) {
+        e.preventDefault();
+
+        const contentType = $(this).data('type');
+
+        // Set dropdown filter
+        $('#content-type').val(contentType);
+
+        // Scroll to search section
+        document.getElementById('discovery-controls')
+            .scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+    });
+
+});
 // Explore All Filtering
 $(document).ready(function () {
 
@@ -835,21 +880,4 @@ $(document).ready(function () {
                 block: 'start'
             });
     });
-});
-// Search Error Message Handling
-$('#search-button').on('click', function () {
-
-    const searchTerm = $('#search-input').val().trim();
-    const contentType = $('#content-type').val();
-
-    if (searchTerm === '' && contentType === 'all') {
-        $('#search-error').text(
-            'Enter a search term or select Movies/TV Shows.'
-        );
-        return;
-    }
-
-    $('#search-error').text('');
-
-    performContentSearch();
 });
