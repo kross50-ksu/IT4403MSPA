@@ -126,7 +126,7 @@
 }
 
 .eyebrow {
-    color: var(--accent);
+    color: #BEA5F8;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -620,4 +620,7 @@
 .page-button:not(:disabled):hover {
     background: var(--accent);
     border-color: var(--accent);
+}
+#obsession{
+    color: #BEA5F8;
 }
